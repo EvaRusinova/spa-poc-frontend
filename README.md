@@ -1,46 +1,115 @@
-# Getting Started with Create React App
+# SPA POC Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React-based single-page application for the SPA POC project.
+
+## Prerequisites
+
+### For Local Development
+- Node.js 18+ or 20+
+- npm 9+ or yarn
+
+### For Docker
+- Docker
+- Docker Compose
+
+## Running the Application
+
+### Option 1: Local Development (Recommended for development)
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server with hot reload
+npm start
+```
+
+The application will start on `http://localhost:3000`
+
+**Features:**
+- Hot reload enabled
+- API calls automatically proxied to `http://localhost:8080`
+- Material-UI components
+- Redux state management
+- AG Grid for data tables
+
+### Option 2: Docker (Standalone)
+
+```bash
+# Build and run
+docker-compose up --build
+
+# Run in background
+docker-compose up -d
+
+# Stop
+docker-compose down
+
+# View logs
+docker-compose logs -f
+```
+
+The application will start on `http://localhost:3000`
+
+**Note:** When running standalone with Docker, make sure the backend is also running at `http://localhost:8080`
+
+## Building for Production
+
+```bash
+# Create optimized production build
+npm run build
+
+# The build folder will contain the production-ready files
+```
+
+## API Configuration
+
+The frontend connects to the backend API at `http://localhost:8080`.
+
+**Local Development:** API proxy is configured in `package.json`:
+```json
+"proxy": "http://localhost:8080"
+```
+
+**Production/Docker:** API URL is configured via environment variables in `.env.production`
+
+## Project Structure
+
+```
+spa-poc-frontend/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/      # Reusable UI components
+│   ├── pages/          # Page components
+│   ├── store/          # Redux store
+│   ├── api/            # API client
+│   ├── types/          # TypeScript types
+│   ├── utils/          # Utility functions
+│   ├── App.tsx         # Main app component
+│   └── index.tsx       # Entry point
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf          # Nginx config for Docker
+└── package.json
+```
+
+## Technology Stack
+
+- **Framework:** React 18 with TypeScript
+- **UI Library:** Material-UI (MUI)
+- **State Management:** Redux Toolkit
+- **Data Grid:** AG Grid
+- **Build Tool:** Create React App
+- **Web Server (Docker):** Nginx
 
 ## Available Scripts
 
-In the project directory, you can run:
-
 ### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Runs the app in development mode with hot reload.
 
 ### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Launches the test runner in interactive watch mode.
 
 ### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Builds the app for production to the `build` folder.
