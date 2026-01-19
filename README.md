@@ -1,4 +1,5 @@
 # SPA POC Frontend
+backend repo -> https://github.com/EvaRusinova/spa-poc-backend
 
 React-based single-page application for the SPA POC project.
 
